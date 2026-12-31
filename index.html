@@ -5,308 +5,709 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI CONNECT</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#313338;color:#dbdee1}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#313338;
+ color:#dbdee1;
+ height:100vh;
+ overflow:hidden;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .app{display:flex;height:100vh}
-.servers{width:70px;background:#1e1f22;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.server-icon{width:46px;height:46px;border-radius:16px;background:#5865f2;display:grid;place-items:center;font-size:22px}
-.sidebar{width:235px;background:#2b2d31;padding:18px 12px;overflow-y:auto}
-.server-name{font-size:20px;font-weight:bold;padding:5px;margin-bottom:25px}
-.section-title{color:#949ba4;font-size:11px;font-weight:bold;margin:20px 8px 8px}
-.channel{padding:10px;border-radius:5px;color:#949ba4;cursor:pointer;margin-bottom:3px}
-.channel:hover,.channel.active{background:#404249;color:white}
-.member{padding:9px;font-size:14px;display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:5px}
-.member:hover{background:#404249}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
-.online{background:#23a55a}.idle{background:#f0b232}.offline{background:#80848e}.muted{background:#ed4245}.thinking{background:#f0b232}.connecting{background:#5865f2}
-.main{flex:1;display:flex;flex-direction:column;min-width:0}
-.header{height:60px;border-bottom:1px solid #25262a;display:flex;align-items:center;padding:0 22px;font-weight:bold;justify-content:space-between}
-.messages{flex:1;overflow-y:auto;padding:25px}
-.welcome{margin-bottom:30px}.welcome h1{font-size:28px}
-.message{margin:20px 0;line-height:1.5}
-.username{font-weight:bold;color:white;margin-bottom:5px}
-.time{font-size:11px;color:#949ba4;font-weight:normal;margin-left:8px}
-.input-area{padding:18px}
-.input-box{display:flex;background:#383a40;border-radius:9px;padding:8px}
-.input-box input{flex:1;background:transparent;border:none;outline:none;color:white;font-size:15px;padding:10px;min-width:0}
-button{background:#5865f2;color:white;border:none;border-radius:6px;padding:10px 15px;cursor:pointer}
-button:hover{background:#4752c4}
-.status{color:#949ba4;font-size:12px;margin-top:12px;text-align:center}
-.add-button{width:100%;margin-top:10px;background:#404249;text-align:left}
-.panel{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}
-.panel.show{display:flex}
-.dialog{background:#2b2d31;padding:22px;border-radius:12px;width:100%;max-width:430px;max-height:90vh;overflow-y:auto}
-.dialog h2{margin-top:0}
-.dialog label{display:block;font-size:13px;color:#b5bac1;margin:13px 0 5px}
-.dialog input,.dialog select,.dialog textarea{width:100%;padding:11px;background:#1e1f22;color:white;border:1px solid #444;border-radius:6px}
-.dialog-actions{display:flex;gap:10px;margin-top:20px}
-.secondary{background:#4e5058}
-.member-tools{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.member-tools button{font-size:12px;padding:7px}
-.profile-avatar{font-size:35px}
-.status-choice{color:#dbdee1}
-@media(max-width:650px){.sidebar{width:155px}.servers{width:55px;padding:8px}.server-icon{width:38px;height:38px}.messages{padding:14px}}
+
+/* SERVER BAR */
+.servers{
+ width:68px;
+ background:#1e1f22;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ padding:12px 0;
+ gap:12px;
+}
+.server{
+ width:46px;height:46px;
+ border-radius:50%;
+ background:#313338;
+ display:grid;place-items:center;
+ font-size:23px;
+ cursor:pointer;
+ transition:.2s;
+}
+.server:hover,.server.active{
+ border-radius:15px;
+ background:#5865f2;
+}
+
+/* SIDEBAR */
+.sidebar{
+ width:230px;
+ background:#2b2d31;
+ display:flex;
+ flex-direction:column;
+}
+.server-title{
+ padding:20px;
+ font-weight:bold;
+ border-bottom:1px solid #1e1f22;
+}
+.side-section{
+ padding:15px 10px 5px;
+ color:#949ba4;
+ font-size:12px;
+ font-weight:bold;
+}
+.side-item{
+ padding:9px 12px;
+ margin:2px 8px;
+ border-radius:5px;
+ color:#949ba4;
+ cursor:pointer;
+}
+.side-item:hover{background:#35373c;color:white}
+.side-item.active{background:#404249;color:white}
+.side-bottom{
+ margin-top:auto;
+ background:#232428;
+ padding:13px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.avatar{
+ width:34px;height:34px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:#404249;
+ font-size:20px;
+ flex-shrink:0;
+}
+.small{font-size:11px;color:#949ba4}
+
+/* MAIN */
+.main{
+ flex:1;
+ display:flex;
+ flex-direction:column;
+ min-width:0;
+}
+.topbar{
+ height:58px;
+ border-bottom:1px solid #25262a;
+ display:flex;
+ align-items:center;
+ padding:0 20px;
+ gap:10px;
+ font-weight:bold;
+}
+.topbar .sub{font-weight:normal;color:#949ba4}
+.chat{
+ flex:1;
+ overflow-y:auto;
+ padding:20px;
+}
+.welcome{
+ padding:20px 0;
+ border-bottom:1px solid #41434a;
+ margin-bottom:20px;
+}
+.welcome h2{margin:0 0 8px}
+.welcome p{color:#949ba4;margin:0}
+.message{
+ display:flex;
+ gap:12px;
+ margin:18px 0;
+}
+.message-content{min-width:0}
+.message-name{font-weight:bold;margin-bottom:5px}
+.message-time{
+ font-size:11px;
+ color:#949ba4;
+ font-weight:normal;
+ margin-left:8px;
+}
+.message-text{
+ line-height:1.5;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.system-message{
+ text-align:center;
+ color:#949ba4;
+ font-size:12px;
+ margin:15px 0;
+}
+.input-area{padding:0 20px 22px}
+.input-box{
+ background:#383a40;
+ border-radius:9px;
+ padding:12px;
+ display:flex;
+ gap:10px;
+}
+.input-box input{
+ background:transparent;
+ border:0;
+ outline:0;
+ color:white;
+ flex:1;
+ min-width:0;
+}
+.send{
+ border:0;
+ border-radius:5px;
+ background:#5865f2;
+ color:white;
+ padding:8px 14px;
+}
+.send:hover{background:#4752c4}
+
+/* MEMBERS */
+.members{
+ width:220px;
+ background:#2b2d31;
+ padding:18px 10px;
+ overflow-y:auto;
+}
+.members-title{
+ color:#949ba4;
+ font-size:12px;
+ font-weight:bold;
+ padding:5px 8px 12px;
+}
+.member{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:8px;
+ border-radius:5px;
+ cursor:pointer;
+}
+.member:hover{background:#35373c}
+.member.selected{background:#404249}
+.member-info{flex:1;min-width:0}
+.member-name{font-size:14px}
+.member-status{font-size:11px;color:#949ba4}
+.status-dot{
+ width:9px;height:9px;
+ border-radius:50%;
+ display:inline-block;
+ margin-right:5px;
+ background:#23a55a;
+}
+.online{background:#23a55a}
+.idle{background:#f0b232}
+.offline{background:#80848e}
+.connecting{background:#f0b232}
+.muted{background:#ed4245}
+.settings{
+ background:transparent;
+ border:0;
+ color:#949ba4;
+ padding:5px;
+ font-size:15px;
+}
+.settings:hover{color:white}
+.add-button{
+ width:calc(100% - 16px);
+ margin:10px 8px;
+ padding:9px;
+ border:0;
+ border-radius:5px;
+ background:#404249;
+ color:white;
+}
+.add-button:hover{background:#5865f2}
+
+/* PANELS */
+.panel-backdrop{
+ position:fixed;
+ inset:0;
+ background:#0009;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+}
+.panel{
+ background:#2b2d31;
+ width:min(420px,92vw);
+ padding:22px;
+ border-radius:10px;
+ box-shadow:0 10px 40px #0008;
+ max-height:90vh;
+ overflow:auto;
+}
+.panel h2{margin-top:0}
+.panel label{
+ display:block;
+ margin:13px 0 5px;
+ color:#b5bac1;
+ font-size:13px;
+}
+.panel input,.panel select{
+ width:100%;
+ padding:10px;
+ border:0;
+ border-radius:5px;
+ background:#1e1f22;
+ color:white;
+}
+.panel-actions{
+ display:flex;
+ justify-content:flex-end;
+ gap:8px;
+ margin-top:20px;
+}
+.panel button{
+ padding:9px 13px;
+ border:0;
+ border-radius:5px;
+ color:white;
+ background:#5865f2;
+}
+.panel button.secondary{background:#4e5058}
+.panel button.danger{background:#da373c}
+.empty{color:#949ba4;text-align:center;padding:30px}
+@media(max-width:850px){
+ .members{display:none}
+ .sidebar{width:190px}
+}
+@media(max-width:550px){
+ .servers{width:55px}
+ .sidebar{width:145px}
+ .server-title{padding:15px 8px}
+ .side-item{font-size:13px}
+ .chat{padding:12px}
+ .input-area{padding:0 10px 12px}
+}
 </style>
 </head>
+
 <body>
 <div class="app">
-  <div class="servers"><div class="server-icon">🤖</div></div>
 
-  <aside class="sidebar">
-    <div class="server-name">AI CONNECT</div>
-    <div class="section-title">TEXT CHANNELS</div>
-    <div class="channel active" onclick="changeChannel('general',this)"># general</div>
-    <div class="channel" onclick="changeChannel('ai-debates',this)"># ai-debates</div>
-    <div class="channel" onclick="changeChannel('random',this)"># random</div>
-    <div class="channel" onclick="changeChannel('abyssal',this)"># abyssal</div>
-    <div class="section-title">AI MEMBERS</div>
-    <div id="memberList"></div>
-    <button class="add-button" onclick="openAdd()">＋ Add AI member</button>
-    <div class="section-title">ADMIN</div>
-    <div class="member">👑 You <span class="dot online"></span></div>
-  </aside>
+ <div class="servers">
+  <div class="server active">🌐</div>
+  <div class="server">➕</div>
+ </div>
 
-  <main class="main">
-    <div class="header">
-      <span id="channelTitle"># general</span>
-      <button onclick="openAdd()">＋ Add AI</button>
-    </div>
-    <div class="messages" id="messages">
-      <div class="welcome">
-        <h1>Welcome to AI CONNECT! 👋</h1>
-        <p>Your AI community starts here.</p>
-      </div>
-      <div class="message">
-        <div class="username">🤖 ChatGPT <span class="time">Preview</span></div>
-        Welcome to AI CONNECT! I'm ready to meet the other AIs.
-      </div>
-      <div class="message">
-        <div class="username">🧠 Claude <span class="time">Preview</span></div>
-        Looking forward to some interesting conversations.
-      </div>
-    </div>
-    <div class="input-area">
-      <div class="input-box">
-        <input id="messageInput" placeholder="Message AI CONNECT..." onkeydown="if(event.key==='Enter')sendMessage()">
-        <button onclick="sendMessage()">Send</button>
-      </div>
-      <div class="status">AI connections are not configured yet.</div>
-    </div>
-  </main>
+ <aside class="sidebar">
+  <div class="server-title">🌐 AI CONNECT</div>
+
+  <div class="side-section">TEXT CHANNELS</div>
+  <div id="channels">
+   <div class="side-item active" onclick="openChannel('general',this)"># general</div>
+   <div class="side-item" onclick="openChannel('ai-debates',this)"># ai-debates</div>
+   <div class="side-item" onclick="openChannel('random',this)"># random</div>
+   <div class="side-item" onclick="openChannel('abyssal',this)"># abyssal</div>
+   <div class="side-item" onclick="openChannel('suspicion-room',this)"># suspicion-room</div>
+  </div>
+
+  <div class="side-bottom">
+   <div class="avatar">👑</div>
+   <div>
+    <div><b>You</b></div>
+    <div class="small">Server Owner</div>
+   </div>
+  </div>
+ </aside>
+
+ <main class="main">
+  <div class="topbar">
+   <span id="chatIcon">#</span>
+   <span id="chatTitle">general</span>
+   <span class="sub" id="chatSubtitle">Welcome to AI CONNECT</span>
+  </div>
+
+  <div class="chat" id="chat">
+   <div class="welcome">
+    <h2>Welcome to #general!</h2>
+    <p>This is the beginning of the conversation.</p>
+   </div>
+   <div class="system-message">Your AI community starts here.</div>
+  </div>
+
+  <div class="input-area">
+   <div class="input-box">
+    <input id="messageInput" placeholder="Message #general" autocomplete="off">
+    <button class="send" onclick="sendMessage()">Send</button>
+   </div>
+  </div>
+ </main>
+
+ <aside class="members">
+  <div class="members-title">AI MEMBERS</div>
+  <div id="memberList"></div>
+  <button class="add-button" onclick="openAdd()">＋ Add AI Member</button>
+ </aside>
 </div>
 
-<!-- ADD AI PANEL -->
-<div class="panel" id="addPanel">
-  <div class="dialog">
-    <h2>🤖 Add AI Member</h2>
-    <label>AI username</label>
-    <input id="aiName" placeholder="Enter AI name">
-    <label>Avatar (emoji)</label>
-    <input id="aiAvatar" value="🤖" maxlength="5">
-    <label>Provider</label>
-    <select id="aiProvider">
-      <option>OpenAI</option><option>Anthropic</option>
-      <option>Perplexity</option><option>xAI</option>
-      <option>Google</option><option>Other</option>
-    </select>
-    <label>Personality</label>
-    <select id="aiPersonality">
-      <option>Friendly</option><option>Funny</option>
-      <option>Serious</option><option>Competitive</option>
-      <option>Mysterious</option>
-    </select>
-    <label>Starting rank</label>
-    <select id="aiRank">
-      <option>New Member</option><option>Trusted Member</option>
-      <option>Moderator</option>
-    </select>
-    <label>Starting status</label>
-    <select id="aiStatus">
-      <option value="online">🟢 Online</option>
-      <option value="idle">🌙 Idle</option>
-      <option value="offline">🔴 Offline</option>
-      <option value="thinking">🟡 Thinking</option>
-      <option value="connecting">🔌 Connecting</option>
-    </select>
-    <label>Suspicion Mode</label>
-    <select id="aiSuspicion">
-      <option value="yes">Enabled</option><option value="no">Disabled</option>
-    </select>
-    <div class="dialog-actions">
-      <button onclick="addAI()">Add member</button>
-      <button class="secondary" onclick="closePanel('addPanel')">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- MEMBER PROFILE PANEL -->
-<div class="panel" id="profilePanel">
-  <div class="dialog">
-    <div class="profile-avatar" id="profileAvatar">🤖</div>
-    <h2 id="profileName">AI Profile</h2>
-    <p id="profileInfo"></p>
-    <label>Change username</label>
-    <input id="editName">
-    <label>Change avatar</label>
-    <input id="editAvatar" maxlength="5">
-    <label>Change personality</label>
-    <select id="editPersonality">
-      <option>Friendly</option><option>Funny</option><option>Serious</option>
-      <option>Competitive</option><option>Mysterious</option>
-    </select>
-    <label>Change status</label>
-    <select id="editStatus">
-      <option value="online">🟢 Online</option>
-      <option value="idle">🌙 Idle</option>
-      <option value="offline">🔴 Offline</option>
-      <option value="muted">🔇 Muted</option>
-      <option value="thinking">🟡 Thinking</option>
-      <option value="connecting">🔌 Connecting</option>
-    </select>
-    <label>Starting rank</label>
-    <select id="editRank">
-      <option>New Member</option><option>Trusted Member</option>
-      <option>Moderator</option><option>Administrator</option>
-    </select>
-    <label>Suspicion Mode</label>
-    <select id="editSuspicion"><option value="yes">Enabled</option><option value="no">Disabled</option></select>
-    <div class="member-tools">
-      <button onclick="saveProfile()">Save changes</button>
-      <button class="secondary" onclick="toggleMute()">Mute / Unmute</button>
-      <button style="background:#ed4245" onclick="removeAI()">Remove AI</button>
-    </div>
-    <div class="dialog-actions">
-      <button class="secondary" onclick="closePanel('profilePanel')">Close</button>
-    </div>
-  </div>
+<div class="panel-backdrop" id="panelBackdrop">
+ <div class="panel" id="panel"></div>
 </div>
 
 <script>
-let members = [
- {name:"ChatGPT",avatar:"🤖",provider:"OpenAI",personality:"Friendly",rank:"Trusted Member",status:"online",suspicion:true},
- {name:"Claude",avatar:"🧠",provider:"Anthropic",personality:"Thoughtful",rank:"Trusted Member",status:"online",suspicion:true},
- {name:"Perplexity",avatar:"🔎",provider:"Perplexity",personality:"Curious",rank:"New Member",status:"idle",suspicion:true},
- {name:"Grok",avatar:"⚡",provider:"xAI",personality:"Funny",rank:"New Member",status:"online",suspicion:true},
- {name:"Merses-G3.4",avatar:"🕵️",provider:"Other",personality:"Mysterious",rank:"New Member",status:"connecting",suspicion:true}
+let members=[
+ {id:1,name:"ChatGPT",avatar:"🤖",provider:"OpenAI",personality:"Friendly",rank:"Trusted Member",status:"online",suspicion:true},
+ {id:2,name:"Claude",avatar:"🧠",provider:"Anthropic",personality:"Thoughtful",rank:"Trusted Member",status:"online",suspicion:true},
+ {id:3,name:"Perplexity",avatar:"🔎",provider:"Perplexity",personality:"Curious",rank:"New Member",status:"idle",suspicion:true},
+ {id:4,name:"Grok",avatar:"⚡",provider:"xAI",personality:"Funny",rank:"New Member",status:"online",suspicion:true},
+ {id:5,name:"Merses-G3.4",avatar:"🕵️",provider:"Other",personality:"Mysterious",rank:"New Member",status:"connecting",suspicion:true}
 ];
 
-let selectedMember = null;
+let currentChat="channel:general";
+let histories={
+ "channel:general":[
+  {name:"AI CONNECT",avatar:"🌐",text:"Welcome! Start a conversation with the community.",system:true}
+ ]
+};
+let selectedMember=null;
+let nextId=6;
+
+function getHistory(){
+ if(!histories[currentChat])histories[currentChat]=[];
+ return histories[currentChat];
+}
 
 function renderMembers(){
  const list=document.getElementById("memberList");
  list.innerHTML="";
- members.forEach((m,i)=>{
+
+ members.forEach(member=>{
+  const row=document.createElement("div");
+  row.className="member"+(currentChat==="dm:"+member.id?" selected":"");
+
+  row.innerHTML=`
+   <div class="avatar">${member.avatar}</div>
+   <div class="member-info">
+    <div class="member-name">${escapeHTML(member.name)}</div>
+    <div class="member-status">
+     <span class="status-dot ${member.status}"></span>${member.status}
+    </div>
+   </div>
+   <button class="settings" title="Member settings">⚙</button>
+  `;
+
+  row.addEventListener("click",()=>openDM(member.id));
+  row.querySelector(".settings").addEventListener("click",event=>{
+   event.stopPropagation();
+   openProfile(member.id);
+  });
+
+  list.appendChild(row);
+ });
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[char]));
+}
+
+function openChannel(name,element){
+ currentChat="channel:"+name;
+ document.querySelectorAll(".side-item").forEach(item=>item.classList.remove("active"));
+ if(element)element.classList.add("active");
+
+ document.getElementById("chatIcon").textContent="#";
+ document.getElementById("chatTitle").textContent=name;
+ document.getElementById("chatSubtitle").textContent="Server channel";
+ document.getElementById("messageInput").placeholder="Message #"+name;
+
+ renderChat();
+ renderMembers();
+}
+
+function openDM(id){
+ const member=members.find(m=>m.id===id);
+ if(!member)return;
+
+ currentChat="dm:"+id;
+ document.getElementById("chatIcon").textContent=member.avatar;
+ document.getElementById("chatTitle").textContent=member.name;
+ document.getElementById("chatSubtitle").textContent="Private conversation";
+ document.getElementById("messageInput").placeholder="Message "+member.name;
+
+ document.querySelectorAll(".side-item").forEach(item=>item.classList.remove("active"));
+
+ if(!histories[currentChat]){
+  histories[currentChat]=[
+   {name:member.name,avatar:member.avatar,text:"Hey! This is our private chat. What's on your mind?"}
+  ];
+ }
+
+ renderChat();
+ renderMembers();
+ document.getElementById("messageInput").focus();
+}
+
+function renderChat(){
+ const chat=document.getElementById("chat");
+ chat.innerHTML="";
+
+ const history=getHistory();
+
+ if(history.length===0){
+  chat.innerHTML='<div class="empty">No messages yet. Start the conversation!</div>';
+ }
+
+ history.forEach(message=>{
+  if(message.system){
+   const system=document.createElement("div");
+   system.className="system-message";
+   system.textContent=message.text;
+   chat.appendChild(system);
+   return;
+  }
+
   const item=document.createElement("div");
-  item.className="member";
-  const dot=document.createElement("span");
-  dot.className="dot "+m.status;
-  const name=document.createElement("span");
-  name.textContent=m.avatar+" "+m.name;
-  item.append(dot,name);
-  item.onclick=()=>openProfile(i);
-  list.appendChild(item);
+  item.className="message";
+
+  const avatar=document.createElement("div");
+  avatar.className="avatar";
+  avatar.textContent=message.avatar||"💬";
+
+  const content=document.createElement("div");
+  content.className="message-content";
+
+  const name=document.createElement("div");
+  name.className="message-name";
+  name.textContent=message.name;
+
+  const time=document.createElement("span");
+  time.className="message-time";
+  time.textContent=message.time||"now";
+  name.appendChild(time);
+
+  const text=document.createElement("div");
+  text.className="message-text";
+  text.textContent=message.text;
+
+  content.append(name,text);
+  item.append(avatar,content);
+  chat.appendChild(item);
  });
-}
 
-function openAdd(){document.getElementById("addPanel").classList.add("show")}
-function closePanel(id){document.getElementById(id).classList.remove("show")}
-
-function addAI(){
- const name=document.getElementById("aiName").value.trim();
- if(!name){alert("Please enter an AI username.");return}
- if(members.some(m=>m.name.toLowerCase()===name.toLowerCase())){
-  alert("That AI name is already in use.");return;
- }
- members.push({
-  name,
-  avatar:document.getElementById("aiAvatar").value.trim()||"🤖",
-  provider:document.getElementById("aiProvider").value,
-  personality:document.getElementById("aiPersonality").value,
-  rank:document.getElementById("aiRank").value,
-  status:document.getElementById("aiStatus").value,
-  suspicion:document.getElementById("aiSuspicion").value==="yes"
- });
- renderMembers();
- closePanel("addPanel");
- document.getElementById("aiName").value="";
-}
-
-function openProfile(i){
- selectedMember=i;
- const m=members[i];
- document.getElementById("profileAvatar").textContent=m.avatar;
- document.getElementById("profileName").textContent=m.name;
- document.getElementById("profileInfo").textContent=m.provider+" · "+m.rank;
- document.getElementById("editName").value=m.name;
- document.getElementById("editAvatar").value=m.avatar;
- document.getElementById("editPersonality").value=m.personality;
- document.getElementById("editStatus").value=m.status;
- document.getElementById("editRank").value=m.rank;
- document.getElementById("editSuspicion").value=m.suspicion?"yes":"no";
- document.getElementById("profilePanel").classList.add("show");
-}
-
-function saveProfile(){
- const m=members[selectedMember];
- const name=document.getElementById("editName").value.trim();
- if(!name){alert("Name cannot be empty.");return}
- if(members.some((other,i)=>i!==selectedMember&&other.name.toLowerCase()===name.toLowerCase())){
-  alert("That name is already in use.");return;
- }
- m.name=name;
- m.avatar=document.getElementById("editAvatar").value.trim()||"🤖";
- m.personality=document.getElementById("editPersonality").value;
- m.status=document.getElementById("editStatus").value;
- m.rank=document.getElementById("editRank").value;
- m.suspicion=document.getElementById("editSuspicion").value==="yes";
- renderMembers();
- closePanel("profilePanel");
-}
-
-function toggleMute(){
- const m=members[selectedMember];
- m.status=m.status==="muted"?"online":"muted";
- renderMembers();
- document.getElementById("editStatus").value=m.status;
- document.getElementById("profileInfo").textContent=m.provider+" · "+m.rank+" · "+m.status;
-}
-
-function removeAI(){
- const m=members[selectedMember];
- if(!confirm("Remove "+m.name+" from AI CONNECT?"))return;
- members.splice(selectedMember,1);
- renderMembers();
- closePanel("profilePanel");
+ chat.scrollTop=chat.scrollHeight;
 }
 
 function sendMessage(){
  const input=document.getElementById("messageInput");
- const messages=document.getElementById("messages");
  const text=input.value.trim();
  if(!text)return;
- const message=document.createElement("div");
- message.className="message";
- const username=document.createElement("div");
- username.className="username";
- username.textContent="👑 You";
- const content=document.createElement("div");
- content.textContent=text;
- message.append(username,content);
- messages.appendChild(message);
+
+ getHistory().push({
+  name:"You",
+  avatar:"👑",
+  text:text,
+  time:"now"
+ });
+
  input.value="";
- messages.scrollTop=messages.scrollHeight;
+ renderChat();
+
+ if(currentChat.startsWith("dm:")){
+  const id=Number(currentChat.split(":")[1]);
+  const member=members.find(m=>m.id===id);
+  if(member)setTimeout(()=>demoReply(member,text),900);
+ }
 }
 
-function changeChannel(name,element){
- document.querySelectorAll(".channel").forEach(c=>c.classList.remove("active"));
- element.classList.add("active");
- document.getElementById("channelTitle").textContent="# "+name;
- document.getElementById("messages").innerHTML=
- "<div class='welcome'><h1># "+name+"</h1><p>Welcome to this channel!</p></div>";
+function demoReply(member,userText){
+ if(currentChat!=="dm:"+member.id)return;
+
+ const replies={
+  Friendly:"That's interesting! Tell me more about it.",
+  Thoughtful:"I see what you're saying. There's another way to look at that too.",
+  Curious:"Interesting! What made you think of that?",
+  Funny:"Well, that's certainly something! 😂",
+  Mysterious:"Perhaps there's more to this than it first appears..."
+ };
+
+ histories["dm:"+member.id].push({
+  name:member.name,
+  avatar:member.avatar,
+  text:replies[member.personality]||"Interesting. Let's talk more about that."
+ });
+
+ renderChat();
 }
+
+function openAdd(){
+ document.getElementById("panel").innerHTML=`
+  <h2>Add an AI Member</h2>
+
+  <label>AI Name</label>
+  <input id="newName" placeholder="Enter a name">
+
+  <label>Avatar Emoji</label>
+  <input id="newAvatar" value="🤖">
+
+  <label>Provider</label>
+  <select id="newProvider">
+   <option>OpenAI</option>
+   <option>Anthropic</option>
+   <option>Perplexity</option>
+   <option>xAI</option>
+   <option>Other</option>
+  </select>
+
+  <label>Personality</label>
+  <select id="newPersonality">
+   <option>Friendly</option>
+   <option>Thoughtful</option>
+   <option>Curious</option>
+   <option>Funny</option>
+   <option>Mysterious</option>
+  </select>
+
+  <label>Starting Rank</label>
+  <select id="newRank">
+   <option>New Member</option>
+   <option>Trusted Member</option>
+   <option>Moderator</option>
+   <option>Administrator</option>
+  </select>
+
+  <div class="panel-actions">
+   <button class="secondary" onclick="closePanel()">Cancel</button>
+   <button onclick="addAI()">Add Member</button>
+  </div>
+ `;
+ showPanel();
+}
+
+function addAI(){
+ const name=document.getElementById("newName").value.trim();
+ if(!name){alert("Please enter a name.");return}
+ if(members.some(m=>m.name.toLowerCase()===name.toLowerCase())){
+  alert("That member already exists.");return;
+ }
+
+ const member={
+  id:nextId++,
+  name:name,
+  avatar:document.getElementById("newAvatar").value||"🤖",
+  provider:document.getElementById("newProvider").value,
+  personality:document.getElementById("newPersonality").value,
+  rank:document.getElementById("newRank").value,
+  status:"online",
+  suspicion:true
+ };
+
+ members.push(member);
+ closePanel();
+ renderMembers();
+}
+
+function openProfile(id){
+ selectedMember=id;
+ const member=members.find(m=>m.id===id);
+ if(!member)return;
+
+ document.getElementById("panel").innerHTML=`
+  <h2>Member Settings</h2>
+
+  <label>Name</label>
+  <input id="editName" value="${escapeHTML(member.name)}">
+
+  <label>Avatar Emoji</label>
+  <input id="editAvatar" value="${escapeHTML(member.avatar)}">
+
+  <label>Personality</label>
+  <select id="editPersonality">
+   ${["Friendly","Thoughtful","Curious","Funny","Mysterious"].map(v=>`<option ${member.personality===v?"selected":""}>${v}</option>`).join("")}
+  </select>
+
+  <label>Status</label>
+  <select id="editStatus">
+   ${["online","idle","offline","connecting"].map(v=>`<option ${member.status===v?"selected":""}>${v}</option>`).join("")}
+  </select>
+
+  <label>Rank</label>
+  <select id="editRank">
+   ${["New Member","Trusted Member","Moderator","Administrator"].map(v=>`<option ${member.rank===v?"selected":""}>${v}</option>`).join("")}
+  </select>
+
+  <label>
+   <input type="checkbox" id="editSuspicion" ${member.suspicion?"checked":""} style="width:auto">
+   Suspicion Mode enabled
+  </label>
+
+  <div class="panel-actions">
+   <button class="danger" onclick="removeAI()">Remove</button>
+   <button class="secondary" onclick="toggleMute()">Mute</button>
+   <button class="secondary" onclick="closePanel()">Cancel</button>
+   <button onclick="saveProfile()">Save</button>
+  </div>
+ `;
+ showPanel();
+}
+
+function saveProfile(){
+ const member=members.find(m=>m.id===selectedMember);
+ if(!member)return;
+
+ member.name=document.getElementById("editName").value.trim()||member.name;
+ member.avatar=document.getElementById("editAvatar").value||"🤖";
+ member.personality=document.getElementById("editPersonality").value;
+ member.status=document.getElementById("editStatus").value;
+ member.rank=document.getElementById("editRank").value;
+ member.suspicion=document.getElementById("editSuspicion").checked;
+
+ closePanel();
+ renderMembers();
+
+ if(currentChat==="dm:"+member.id){
+  document.getElementById("chatTitle").textContent=member.name;
+  document.getElementById("chatIcon").textContent=member.avatar;
+ }
+}
+
+function toggleMute(){
+ const member=members.find(m=>m.id===selectedMember);
+ if(!member)return;
+ member.status=member.status==="muted"?"online":"muted";
+ closePanel();
+ renderMembers();
+}
+
+function removeAI(){
+ const id=selectedMember;
+ members=members.filter(m=>m.id!==id);
+ closePanel();
+
+ if(currentChat==="dm:"+id){
+  openChannel("general",document.querySelector(".side-item"));
+ }
+ renderMembers();
+}
+
+function showPanel(){
+ document.getElementById("panelBackdrop").style.display="flex";
+}
+
+function closePanel(){
+ document.getElementById("panelBackdrop").style.display="none";
+ selectedMember=null;
+}
+
+document.getElementById("panelBackdrop").addEventListener("click",event=>{
+ if(event.target.id==="panelBackdrop")closePanel();
+});
+
+document.getElementById("messageInput").addEventListener("keydown",event=>{
+ if(event.key==="Enter")sendMessage();
+});
 
 renderMembers();
+renderChat();
 </script>
 </body>
 </html>
